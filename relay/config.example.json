@@ -1,0 +1,18 @@
+{
+  "listen": "0.0.0.0",
+  "port": 8765,
+  "token": "SOSTITUISCI-CON-IL-TOKEN-GENERATO-DA-INIT",
+  "broadcast": ["auto"],
+  "wol_ports": [9, 7],
+  "repeat": 3,
+  "check_ports": [3389, 445, 22, 5900],
+  "devices": [
+    {
+      "id": "studio",
+      "name": "PC Studio",
+      "mac": "AA:BB:CC:DD:EE:FF",
+      "ip": "192.168.1.50"
+    }
+  ],
+  "ddns": null
+}

@@ -1,0 +1,26 @@
+# Avvio automatico del relay con systemd (Raspberry Pi OS, Debian, Ubuntu...).
+#
+# 1. Sostituisci "pi" e il percorso con il tuo utente e la cartella del relay.
+# 2. sudo cp wol-relay.service /etc/systemd/system/
+# 3. sudo systemctl daemon-reload && sudo systemctl enable --now wol-relay
+# 4. Log:  journalctl -u wol-relay -f
+
+[Unit]
+Description=WoL Relay - accensione remota dei PC
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/wol-relay
+ExecStart=/usr/bin/python3 /home/pi/wol-relay/wol_relay.py --config /home/pi/wol-relay/config.json
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

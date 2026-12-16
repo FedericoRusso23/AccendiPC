@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Spiegazione mostrata da iOS se l'app contatta il relay sulla rete di casa. -->
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Serve per contattare il relay Wake-on-LAN quando sei connesso alla rete di casa.</string>
+	<!-- Permette indirizzi http:// verso il relay (es. http://raspberrypi:8765 o un nome DDNS).
+	     Con Tailscale Serve puoi usare https:// e togliere questa eccezione. -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+</dict>
+</plist>

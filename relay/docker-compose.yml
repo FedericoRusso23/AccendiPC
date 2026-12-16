@@ -1,0 +1,14 @@
+# Per NAS e server con Docker.
+# network_mode "host" e' obbligatorio: senza, il broadcast resta chiuso nel container
+# e il magic packet non arriva mai al PC.
+#
+# Prima di avviare: python3 wol_relay.py --init --config ./config/config.json
+# poi: docker compose up -d --build
+services:
+  wol-relay:
+    build: .
+    container_name: wol-relay
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - ./config:/config:ro
